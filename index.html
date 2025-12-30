@@ -62,14 +62,17 @@
     .card {
       position: relative;
       border-radius: 18px;
-      padding: 18px 18px 16px;
-      min-height: 200px;
+      padding: 16px;
+      min-height: 220px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
       isolation: isolate;
       cursor: pointer;
       transition: transform 180ms ease, box-shadow 180ms ease, border-color 200ms ease;
       backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .card:hover {
@@ -85,7 +88,7 @@
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
       mix-blend-mode: screen;
       pointer-events: none;
-      opacity: 0.8;
+      opacity: 0.6;
     }
 
     .card .label {
@@ -107,21 +110,21 @@
     }
 
     .sample {
-      position: absolute;
-      inset: 16px;
+      position: relative;
       border-radius: 14px;
-      padding: 12px 14px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: end;
-      gap: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       font-variant-numeric: tabular-nums;
       z-index: 0;
       pointer-events: none;
+      min-height: 150px;
+      justify-content: space-between;
     }
 
     .sample .time {
-      font-size: clamp(26px, 7vw, 48px);
+      font-size: clamp(26px, 6vw, 48px);
       margin: 0;
       line-height: 1;
       letter-spacing: 0.05em;
@@ -138,7 +141,7 @@
       font-size: 12px;
       padding: 6px 10px;
       border-radius: 999px;
-      justify-self: end;
+      align-self: flex-end;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -155,6 +158,15 @@
       --shadow: 0 18px 60px rgba(79, 199, 255, 0.35);
     }
 
+    .style-glass {
+      --bg: radial-gradient(120% 120% at 12% 16%, #0f393c, #051116 60%, #02060a 100%);
+      --fg: #e6fcf4;
+      --muted: #b5e7d6;
+      --accent: #6ef3c8;
+      --stroke: rgba(110, 243, 200, 0.28);
+      --shadow: 0 18px 50px rgba(110, 243, 200, 0.28);
+    }
+
     .style-midnight {
       --bg: radial-gradient(120% 120% at 15% 10%, #0f1c30, #050b14 65%, #04060b 100%);
       --fg: #eaeef5;
@@ -162,6 +174,15 @@
       --accent: #7bd5ff;
       --stroke: rgba(255, 255, 255, 0.12);
       --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .style-ember {
+      --bg: radial-gradient(120% 140% at 80% 10%, #3e0b11, #160305 55%, #070001 100%);
+      --fg: #ffe9df;
+      --muted: #f4b6a2;
+      --accent: #ff7652;
+      --stroke: rgba(255, 118, 82, 0.32);
+      --shadow: 0 18px 58px rgba(255, 118, 82, 0.25);
     }
 
     .style-aurora {
@@ -173,6 +194,15 @@
       --shadow: 0 18px 50px rgba(91, 226, 163, 0.28);
     }
 
+    .style-violet {
+      --bg: radial-gradient(130% 130% at 20% 20%, #2f0c3c 0%, #0d0517 55%, #05020b 100%);
+      --fg: #f2e9ff;
+      --muted: #c9b2f0;
+      --accent: #b26cff;
+      --stroke: rgba(178, 108, 255, 0.32);
+      --shadow: 0 18px 56px rgba(178, 108, 255, 0.28);
+    }
+
     .style-solar {
       --bg: radial-gradient(120% 120% at 80% 20%, #402012, #0f0702 55%, #050200 100%);
       --fg: #fff5e5;
@@ -182,10 +212,23 @@
       --shadow: 0 16px 48px rgba(255, 159, 60, 0.24);
     }
 
+    .style-ice {
+      --bg: radial-gradient(140% 130% at 82% 14%, #143256 0%, #07101f 55%, #03070c 100%);
+      --fg: #e8f3ff;
+      --muted: #b5c9e5;
+      --accent: #6cc6ff;
+      --stroke: rgba(108, 198, 255, 0.32);
+      --shadow: 0 16px 54px rgba(108, 198, 255, 0.26);
+    }
+
     .card.style-neon,
+    .card.style-glass,
     .card.style-midnight,
+    .card.style-ember,
     .card.style-aurora,
-    .card.style-solar {
+    .card.style-violet,
+    .card.style-solar,
+    .card.style-ice {
       background: var(--bg);
       color: var(--fg);
       box-shadow: var(--shadow);
@@ -197,9 +240,19 @@
       border: 1px solid rgba(103, 248, 255, 0.25);
     }
 
+    .card.style-glass .sample {
+      background: rgba(6, 16, 18, 0.75);
+      border: 1px solid rgba(110, 243, 200, 0.24);
+    }
+
     .card.style-midnight .sample {
       background: rgba(8, 12, 20, 0.7);
       border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card.style-ember .sample {
+      background: rgba(25, 5, 6, 0.78);
+      border: 1px solid rgba(255, 118, 82, 0.2);
     }
 
     .card.style-aurora .sample {
@@ -207,9 +260,19 @@
       border: 1px solid rgba(91, 226, 163, 0.25);
     }
 
+    .card.style-violet .sample {
+      background: rgba(12, 6, 18, 0.72);
+      border: 1px solid rgba(178, 108, 255, 0.22);
+    }
+
     .card.style-solar .sample {
       background: rgba(25, 9, 2, 0.7);
       border: 1px solid rgba(255, 159, 60, 0.2);
+    }
+
+    .card.style-ice .sample {
+      background: rgba(7, 12, 20, 0.7);
+      border: 1px solid rgba(108, 198, 255, 0.22);
     }
 
     .card.style-neon .time,
@@ -245,7 +308,7 @@
 
     .viewer .time {
       margin: 0;
-      font-size: clamp(72px, 18vw, 220px);
+      font-size: clamp(90px, 20vw, 320px);
       letter-spacing: 0.08em;
       font-variant-numeric: tabular-nums;
       line-height: 0.9;
@@ -298,6 +361,21 @@
       color: var(--muted);
     }
 
+    .viewer.style-glass {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-glass .time {
+      text-shadow: 0 14px 46px rgba(110, 243, 200, 0.32);
+      font-family: "Manrope", "Inter", system-ui, sans-serif;
+      letter-spacing: 0.1em;
+    }
+
+    .viewer.style-glass .date {
+      color: var(--muted);
+    }
+
     .viewer.style-aurora {
       background: var(--bg);
       color: var(--fg);
@@ -308,6 +386,36 @@
     }
 
     .viewer.style-aurora .date {
+      color: var(--muted);
+    }
+
+    .viewer.style-ember {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-ember .time {
+      text-shadow: 0 6px 40px rgba(255, 118, 82, 0.45);
+      font-family: "IBM Plex Sans", "Inter", system-ui, sans-serif;
+      letter-spacing: 0.07em;
+    }
+
+    .viewer.style-ember .date {
+      color: var(--muted);
+    }
+
+    .viewer.style-violet {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-violet .time {
+      text-shadow: 0 10px 50px rgba(178, 108, 255, 0.42);
+      font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+      letter-spacing: 0.12em;
+    }
+
+    .viewer.style-violet .date {
       color: var(--muted);
     }
 
@@ -323,6 +431,21 @@
     }
 
     .viewer.style-solar .date {
+      color: var(--muted);
+    }
+
+    .viewer.style-ice {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-ice .time {
+      text-shadow: 0 12px 46px rgba(108, 198, 255, 0.36);
+      font-family: "JetBrains Mono", "SFMono-Regular", monospace;
+      letter-spacing: 0.14em;
+    }
+
+    .viewer.style-ice .date {
       color: var(--muted);
     }
 
@@ -399,6 +522,18 @@
         </div>
       </button>
 
+      <button class="card style-glass" data-style="glass" aria-label="Open Glass Mint clock">
+        <div class="sample">
+          <p class="time">09:34</p>
+          <p class="date">Saturday, Oct 28</p>
+          <div class="tag">Frost</div>
+        </div>
+        <div class="label">
+          <p class="title">Glass Mint</p>
+          <p class="meta">Frosted teal edges with airy spacing.</p>
+        </div>
+      </button>
+
       <button class="card style-midnight" data-style="midnight" aria-label="Open Midnight Mono clock">
         <div class="sample">
           <p class="time">07:22</p>
@@ -408,6 +543,18 @@
         <div class="label">
           <p class="title">Midnight Mono</p>
           <p class="meta">Minimal grid feel with monospaced digits.</p>
+        </div>
+      </button>
+
+      <button class="card style-ember" data-style="ember" aria-label="Open Ember Edge clock">
+        <div class="sample">
+          <p class="time">06:15</p>
+          <p class="date">Sunday, Oct 29</p>
+          <div class="tag">Ember</div>
+        </div>
+        <div class="label">
+          <p class="title">Ember Edge</p>
+          <p class="meta">Smoky reds with a sharp baseline glow.</p>
         </div>
       </button>
 
@@ -423,6 +570,18 @@
         </div>
       </button>
 
+      <button class="card style-violet" data-style="violet" aria-label="Open Violet Bloom clock">
+        <div class="sample">
+          <p class="time">03:41</p>
+          <p class="date">Monday, Oct 30</p>
+          <div class="tag">Bloom</div>
+        </div>
+        <div class="label">
+          <p class="title">Violet Bloom</p>
+          <p class="meta">Nebula purples and wide-set numerals.</p>
+        </div>
+      </button>
+
       <button class="card style-solar" data-style="solar" aria-label="Open Solar Serif clock">
         <div class="sample">
           <p class="time">22:58</p>
@@ -432,6 +591,18 @@
         <div class="label">
           <p class="title">Solar Serif</p>
           <p class="meta">Warm amber glow with elegant numerals.</p>
+        </div>
+      </button>
+
+      <button class="card style-ice" data-style="ice" aria-label="Open Ice Circuit clock">
+        <div class="sample">
+          <p class="time">14:27</p>
+          <p class="date">Tuesday, Oct 31</p>
+          <div class="tag">Circuit</div>
+        </div>
+        <div class="label">
+          <p class="title">Ice Circuit</p>
+          <p class="meta">Arctic blue glow with monospaced grit.</p>
         </div>
       </button>
     </div>
@@ -458,9 +629,13 @@
 
     const styles = {
       neon: { name: "Neon Pulse", className: "style-neon" },
+      glass: { name: "Glass Mint", className: "style-glass" },
       midnight: { name: "Midnight Mono", className: "style-midnight" },
+      ember: { name: "Ember Edge", className: "style-ember" },
       aurora: { name: "Aurora Mist", className: "style-aurora" },
+      violet: { name: "Violet Bloom", className: "style-violet" },
       solar: { name: "Solar Serif", className: "style-solar" },
+      ice: { name: "Ice Circuit", className: "style-ice" },
     };
 
     let hideArrowTimeout = null;
