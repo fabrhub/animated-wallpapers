@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall Clock Selector</title>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(140% 120% at 20% 20%, #11162d, #05060d 55%, #020106 90%);
+      color: #e9ecf2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 24px 48px;
+    }
+
+    body.viewer-open {
+      overflow: hidden;
+    }
+
+    .wrapper {
+      width: min(1160px, 100%);
+      display: grid;
+      gap: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: -0.02em;
+    }
+
+    p.lede {
+      margin: 8px 0 0;
+      color: #aab3c6;
+      max-width: 640px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      position: relative;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      min-height: 200px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      isolation: isolate;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 200ms ease;
+      backdrop-filter: blur(3px);
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
+      mix-blend-mode: screen;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .card .label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card .title {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+      margin: 0 0 4px;
+    }
+
+    .card .meta {
+      margin: 0;
+      color: rgba(233, 236, 242, 0.8);
+      font-size: 13px;
+    }
+
+    .sample {
+      position: absolute;
+      inset: 16px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sample .time {
+      font-size: clamp(26px, 7vw, 48px);
+      margin: 0;
+      line-height: 1;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .sample .date {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.82;
+    }
+
+    .sample .tag {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      justify-self: end;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Style themes shared between cards and full view */
+    .style-neon {
+      --bg: radial-gradient(130% 140% at 80% 20%, #0d133a 30%, #06071a 60%, #03020c 100%);
+      --fg: #e6f8ff;
+      --muted: #9bd5ff;
+      --accent: #67f8ff;
+      --stroke: rgba(103, 248, 255, 0.4);
+      --shadow: 0 18px 60px rgba(79, 199, 255, 0.35);
+    }
+
+    .style-midnight {
+      --bg: radial-gradient(120% 120% at 15% 10%, #0f1c30, #050b14 65%, #04060b 100%);
+      --fg: #eaeef5;
+      --muted: #95a7c4;
+      --accent: #7bd5ff;
+      --stroke: rgba(255, 255, 255, 0.12);
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .style-aurora {
+      --bg: radial-gradient(100% 120% at 50% 0%, #193a37 0%, #0a1115 60%, #040609 100%);
+      --fg: #eaf9f4;
+      --muted: #b3ded1;
+      --accent: #5be2a3;
+      --stroke: rgba(91, 226, 163, 0.35);
+      --shadow: 0 18px 50px rgba(91, 226, 163, 0.28);
+    }
+
+    .style-solar {
+      --bg: radial-gradient(120% 120% at 80% 20%, #402012, #0f0702 55%, #050200 100%);
+      --fg: #fff5e5;
+      --muted: #e0c5a3;
+      --accent: #ff9f3c;
+      --stroke: rgba(255, 159, 60, 0.35);
+      --shadow: 0 16px 48px rgba(255, 159, 60, 0.24);
+    }
+
+    .card.style-neon,
+    .card.style-midnight,
+    .card.style-aurora,
+    .card.style-solar {
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: var(--shadow);
+      border-color: var(--stroke);
+    }
+
+    .card.style-neon .sample {
+      background: rgba(6, 8, 21, 0.7);
+      border: 1px solid rgba(103, 248, 255, 0.25);
+    }
+
+    .card.style-midnight .sample {
+      background: rgba(8, 12, 20, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card.style-aurora .sample {
+      background: rgba(8, 17, 13, 0.65);
+      border: 1px solid rgba(91, 226, 163, 0.25);
+    }
+
+    .card.style-solar .sample {
+      background: rgba(25, 9, 2, 0.7);
+      border: 1px solid rgba(255, 159, 60, 0.2);
+    }
+
+    .card.style-neon .time,
+    .card.style-neon .tag {
+      text-shadow: 0 0 18px rgba(103, 248, 255, 0.6);
+    }
+
+    .card.style-solar .time {
+      text-shadow: 0 0 18px rgba(255, 159, 60, 0.55);
+    }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 10;
+    }
+
+    .viewer.active {
+      display: flex;
+    }
+
+    .viewer .clock {
+      width: min(96vw, 1200px);
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .viewer .time {
+      margin: 0;
+      font-size: clamp(72px, 18vw, 220px);
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      line-height: 0.9;
+      font-weight: 800;
+    }
+
+    .viewer .date {
+      margin: 0;
+      font-size: clamp(20px, 4vw, 42px);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .viewer .style-label {
+      margin: 10px 0 0;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .viewer.style-neon {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-neon .time {
+      text-shadow: 0 0 45px rgba(103, 248, 255, 0.6), 0 0 120px rgba(103, 248, 255, 0.35);
+    }
+
+    .viewer.style-neon .date {
+      color: var(--muted);
+    }
+
+    .viewer.style-midnight {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-midnight .time {
+      text-shadow: 0 0 48px rgba(32, 64, 124, 0.55);
+      font-family: "SFMono-Regular", "Consolas", "DM Mono", monospace;
+      letter-spacing: 0.12em;
+    }
+
+    .viewer.style-midnight .date {
+      color: var(--muted);
+    }
+
+    .viewer.style-aurora {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-aurora .time {
+      text-shadow: 0 12px 60px rgba(91, 226, 163, 0.4);
+    }
+
+    .viewer.style-aurora .date {
+      color: var(--muted);
+    }
+
+    .viewer.style-solar {
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    .viewer.style-solar .time {
+      text-shadow: 0 6px 36px rgba(255, 159, 60, 0.5);
+      font-family: "Didot", "Bodoni MT", "Playfair Display", serif;
+      letter-spacing: 0.06em;
+    }
+
+    .viewer.style-solar .date {
+      color: var(--muted);
+    }
+
+    .back-indicator {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.38);
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      cursor: pointer;
+      user-select: none;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .back-indicator.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-indicator span.arrow {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-right: 10px solid currentColor;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .card:hover {
+        transition: none;
+        transform: none;
+      }
+
+      .back-indicator {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Choose Your Clock Paper</h1>
+      <p class="lede">Pick one of the full-screen clock looks below. Click a tile to enter the immersive view, move the mouse to reveal the back arrow, and enjoy a big, legible time readout.</p>
+    </header>
+
+    <div class="grid">
+      <button class="card style-neon" data-style="neon" aria-label="Open Neon Pulse clock">
+        <div class="sample">
+          <p class="time">12:48</p>
+          <p class="date">Tuesday, Oct 24</p>
+          <div class="tag">Glow</div>
+        </div>
+        <div class="label">
+          <p class="title">Neon Pulse</p>
+          <p class="meta">Electric cyan glow with crisp letterspacing.</p>
+        </div>
+      </button>
+
+      <button class="card style-midnight" data-style="midnight" aria-label="Open Midnight Mono clock">
+        <div class="sample">
+          <p class="time">07:22</p>
+          <p class="date">Wednesday, Oct 25</p>
+          <div class="tag">Mono</div>
+        </div>
+        <div class="label">
+          <p class="title">Midnight Mono</p>
+          <p class="meta">Minimal grid feel with monospaced digits.</p>
+        </div>
+      </button>
+
+      <button class="card style-aurora" data-style="aurora" aria-label="Open Aurora Mist clock">
+        <div class="sample">
+          <p class="time">18:03</p>
+          <p class="date">Thursday, Oct 26</p>
+          <div class="tag">Calm</div>
+        </div>
+        <div class="label">
+          <p class="title">Aurora Mist</p>
+          <p class="meta">Soft greens with a floating glass panel.</p>
+        </div>
+      </button>
+
+      <button class="card style-solar" data-style="solar" aria-label="Open Solar Serif clock">
+        <div class="sample">
+          <p class="time">22:58</p>
+          <p class="date">Friday, Oct 27</p>
+          <div class="tag">Serif</div>
+        </div>
+        <div class="label">
+          <p class="title">Solar Serif</p>
+          <p class="meta">Warm amber glow with elegant numerals.</p>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer" aria-live="polite" aria-label="Full screen clock">
+    <div class="back-indicator" id="back">
+      <span class="arrow"></span>
+      <span>Back</span>
+    </div>
+    <div class="clock">
+      <p class="time" id="time">--:--</p>
+      <p class="date" id="date">Loading date</p>
+      <div class="style-label" id="styleLabel">Select a style</div>
+    </div>
+  </div>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+    const timeEl = document.getElementById("time");
+    const dateEl = document.getElementById("date");
+    const styleLabel = document.getElementById("styleLabel");
+    const backButton = document.getElementById("back");
+
+    const styles = {
+      neon: { name: "Neon Pulse", className: "style-neon" },
+      midnight: { name: "Midnight Mono", className: "style-midnight" },
+      aurora: { name: "Aurora Mist", className: "style-aurora" },
+      solar: { name: "Solar Serif", className: "style-solar" },
+    };
+
+    let hideArrowTimeout = null;
+
+    const updateClock = () => {
+      const now = new Date();
+      const hours = now.getHours().toString().padStart(2, "0");
+      const minutes = now.getMinutes().toString().padStart(2, "0");
+      timeEl.textContent = `${hours}:${minutes}`;
+      const dateText = now.toLocaleDateString(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      });
+      dateEl.textContent = dateText.toUpperCase();
+    };
+
+    const showViewer = (styleKey) => {
+      const style = styles[styleKey];
+      if (!style) return;
+
+      viewer.className = `viewer active ${style.className}`;
+      styleLabel.textContent = style.name;
+      document.body.classList.add("viewer-open");
+      revealArrowTemporarily();
+
+      if (document.fullscreenEnabled && !document.fullscreenElement) {
+        viewer.requestFullscreen().catch(() => {});
+      }
+    };
+
+    const hideViewer = () => {
+      viewer.className = "viewer";
+      document.body.classList.remove("viewer-open");
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    const revealArrowTemporarily = () => {
+      backButton.classList.add("visible");
+      clearTimeout(hideArrowTimeout);
+      hideArrowTimeout = setTimeout(() => {
+        backButton.classList.remove("visible");
+      }, 1600);
+    };
+
+    document.querySelectorAll("[data-style]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const styleKey = card.getAttribute("data-style");
+        showViewer(styleKey);
+      });
+    });
+
+    backButton.addEventListener("click", hideViewer);
+
+    viewer.addEventListener("mousemove", () => {
+      revealArrowTemporarily();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && viewer.classList.contains("active")) {
+        hideViewer();
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && viewer.classList.contains("active")) {
+        hideViewer();
+      }
+    });
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
