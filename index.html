@@ -72,7 +72,10 @@
       backdrop-filter: blur(3px);
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
       gap: 12px;
+      font-family: "Avenir Next", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
     .card:hover {
@@ -94,11 +97,16 @@
     .card .label {
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
     }
 
     .card .title {
       font-weight: 700;
-      font-size: 17px;
+      font-size: 2.7rem;
       letter-spacing: -0.01em;
       margin: 0 0 4px;
     }
@@ -106,42 +114,14 @@
     .card .meta {
       margin: 0;
       color: rgba(233, 236, 242, 0.8);
-      font-size: 13px;
+      font-size: 0.9rem;
     }
 
-    .sample {
-      position: relative;
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-variant-numeric: tabular-nums;
-      z-index: 0;
-      pointer-events: none;
-      min-height: 150px;
-      justify-content: space-between;
-    }
-
-    .sample .time {
-      font-size: clamp(26px, 6vw, 48px);
-      margin: 0;
-      line-height: 1;
-      letter-spacing: 0.05em;
-      font-weight: 700;
-    }
-
-    .sample .date {
-      margin: 0;
-      font-size: 13px;
-      opacity: 0.82;
-    }
-
-    .sample .tag {
+    .card .tag {
       font-size: 12px;
       padding: 6px 10px;
       border-radius: 999px;
-      align-self: flex-end;
+      align-self: center;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -233,46 +213,6 @@
       color: var(--fg);
       box-shadow: var(--shadow);
       border-color: var(--stroke);
-    }
-
-    .card.style-neon .sample {
-      background: rgba(6, 8, 21, 0.7);
-      border: 1px solid rgba(103, 248, 255, 0.25);
-    }
-
-    .card.style-glass .sample {
-      background: rgba(6, 16, 18, 0.75);
-      border: 1px solid rgba(110, 243, 200, 0.24);
-    }
-
-    .card.style-midnight .sample {
-      background: rgba(8, 12, 20, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .card.style-ember .sample {
-      background: rgba(25, 5, 6, 0.78);
-      border: 1px solid rgba(255, 118, 82, 0.2);
-    }
-
-    .card.style-aurora .sample {
-      background: rgba(8, 17, 13, 0.65);
-      border: 1px solid rgba(91, 226, 163, 0.25);
-    }
-
-    .card.style-violet .sample {
-      background: rgba(12, 6, 18, 0.72);
-      border: 1px solid rgba(178, 108, 255, 0.22);
-    }
-
-    .card.style-solar .sample {
-      background: rgba(25, 9, 2, 0.7);
-      border: 1px solid rgba(255, 159, 60, 0.2);
-    }
-
-    .card.style-ice .sample {
-      background: rgba(7, 12, 20, 0.7);
-      border: 1px solid rgba(108, 198, 255, 0.22);
     }
 
     .card.style-neon .time,
@@ -511,98 +451,66 @@
 
     <div class="grid">
       <button class="card style-neon" data-style="neon" aria-label="Open Neon Pulse clock">
-        <div class="sample">
-          <p class="time">12:48</p>
-          <p class="date">Tuesday, Oct 24</p>
-          <div class="tag">Glow</div>
-        </div>
         <div class="label">
           <p class="title">Neon Pulse</p>
           <p class="meta">Electric cyan glow with crisp letterspacing.</p>
+          <div class="tag">Glow</div>
         </div>
       </button>
 
       <button class="card style-glass" data-style="glass" aria-label="Open Glass Mint clock">
-        <div class="sample">
-          <p class="time">09:34</p>
-          <p class="date">Saturday, Oct 28</p>
-          <div class="tag">Frost</div>
-        </div>
         <div class="label">
           <p class="title">Glass Mint</p>
           <p class="meta">Frosted teal edges with airy spacing.</p>
+          <div class="tag">Frost</div>
         </div>
       </button>
 
       <button class="card style-midnight" data-style="midnight" aria-label="Open Midnight Mono clock">
-        <div class="sample">
-          <p class="time">07:22</p>
-          <p class="date">Wednesday, Oct 25</p>
-          <div class="tag">Mono</div>
-        </div>
         <div class="label">
           <p class="title">Midnight Mono</p>
           <p class="meta">Minimal grid feel with monospaced digits.</p>
+          <div class="tag">Mono</div>
         </div>
       </button>
 
       <button class="card style-ember" data-style="ember" aria-label="Open Ember Edge clock">
-        <div class="sample">
-          <p class="time">06:15</p>
-          <p class="date">Sunday, Oct 29</p>
-          <div class="tag">Ember</div>
-        </div>
         <div class="label">
           <p class="title">Ember Edge</p>
           <p class="meta">Smoky reds with a sharp baseline glow.</p>
+          <div class="tag">Ember</div>
         </div>
       </button>
 
       <button class="card style-aurora" data-style="aurora" aria-label="Open Aurora Mist clock">
-        <div class="sample">
-          <p class="time">18:03</p>
-          <p class="date">Thursday, Oct 26</p>
-          <div class="tag">Calm</div>
-        </div>
         <div class="label">
           <p class="title">Aurora Mist</p>
           <p class="meta">Soft greens with a floating glass panel.</p>
+          <div class="tag">Calm</div>
         </div>
       </button>
 
       <button class="card style-violet" data-style="violet" aria-label="Open Violet Bloom clock">
-        <div class="sample">
-          <p class="time">03:41</p>
-          <p class="date">Monday, Oct 30</p>
-          <div class="tag">Bloom</div>
-        </div>
         <div class="label">
           <p class="title">Violet Bloom</p>
           <p class="meta">Nebula purples and wide-set numerals.</p>
+          <div class="tag">Bloom</div>
         </div>
       </button>
 
       <button class="card style-solar" data-style="solar" aria-label="Open Solar Serif clock">
-        <div class="sample">
-          <p class="time">22:58</p>
-          <p class="date">Friday, Oct 27</p>
-          <div class="tag">Serif</div>
-        </div>
         <div class="label">
           <p class="title">Solar Serif</p>
           <p class="meta">Warm amber glow with elegant numerals.</p>
+          <div class="tag">Serif</div>
         </div>
       </button>
 
       <button class="card style-ice" data-style="ice" aria-label="Open Ice Circuit clock">
-        <div class="sample">
-          <p class="time">14:27</p>
-          <p class="date">Tuesday, Oct 31</p>
-          <div class="tag">Circuit</div>
-        </div>
         <div class="label">
           <p class="title">Ice Circuit</p>
           <p class="meta">Arctic blue glow with monospaced grit.</p>
+          <div class="tag">Circuit</div>
         </div>
       </button>
     </div>
@@ -645,7 +553,7 @@
       const hours = now.getHours().toString().padStart(2, "0");
       const minutes = now.getMinutes().toString().padStart(2, "0");
       timeEl.textContent = `${hours}:${minutes}`;
-      const dateText = now.toLocaleDateString(undefined, {
+      const dateText = now.toLocaleDateString("en-US", {
         weekday: "long",
         month: "long",
         day: "numeric",
